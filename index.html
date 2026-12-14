@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G2 Chords · chord charts on your glasses</title>
+  <meta name="description" content="A guitar app for Even Realities G2 glasses. It listens while you play and sing, and shows the next chord as a finger chart in front of your eyes.">
+  <meta property="og:title" content="G2 Chords">
+  <meta property="og:description" content="Play. Sing. See the next chord. A guitar app for Even Realities G2 glasses.">
+  <meta property="og:image" content="https://g2chords.buenaobra.net/assets/glasses-chords.png">
+  <meta name="theme-color" content="#040905">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav wrap">
+    <a class="logo" href="#top">G2 CHORDS<span class="cursor">_</span></a>
+    <nav>
+      <a href="#features">FEATURES</a>
+      <a href="#demo">DEMO</a>
+      <a class="gh" href="https://github.com/marklesterb28/g2chords">GITHUB</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="prompt">&gt; chords on your glasses<span class="cursor">_</span></p>
+      <h1>Play. Sing. See the next chord.</h1>
+      <p class="lead">A guitar app for Even Realities G2. It listens to you play, even while you
+        sing, and shows the next chord as a finger chart in front of your eyes.</p>
+      <div class="actions">
+        <a class="btn fill" href="#demo">&gt; WATCH THE DEMO</a>
+        <a class="btn gh" href="https://github.com/marklesterb28/g2chords">VIEW ON GITHUB</a>
+        <span class="meta">v0.3.1 · runs in the Even Hub simulator today</span>
+      </div>
+      <figure class="lens big">
+        <img src="assets/glasses-chords.png" width="576" height="288"
+             alt="The glasses screen: a C chord finger chart, the next chord G7, and the song's words">
+        <figcaption>WHAT YOU SEE ON THE GLASSES</figcaption>
+      </figure>
+    </section>
+
+    <section id="demo" class="wrap">
+      <h2>DEMO<span class="cursor">_</span> <small>recorded in the simulator</small></h2>
+      <!--
+        To show the demo video: put the file at assets/demo.mp4, then
+        replace the <div class="screen-loop"> block below with:
+        <video src="assets/demo.mp4" poster="assets/glasses-chords.png"
+               controls playsinline preload="metadata"></video>
+      -->
+      <div class="video">
+        <div class="screen-loop" aria-label="The glasses screens, one after another">
+          <img src="assets/glasses-menu.png" alt="Menu: songs, tabs, learn, tuner, demo">
+          <img src="assets/glasses-chords.png" alt="A song with chord charts">
+          <img src="assets/glasses-tab.png" alt="A guitar tab scrolling right to left">
+          <img src="assets/glasses-voicings.png" alt="Other ways to play G">
+          <img src="assets/glasses-tuner.png" alt="The tuner">
+        </div>
+        <p class="soon">60-second video coming soon</p>
+      </div>
+    </section>
+
+    <section id="features" class="wrap">
+      <h2>FEATURES<span class="cursor">_</span></h2>
+      <div class="grid">
+        <article class="card"><h3>[1] FOLLOWS BY EAR</h3>
+          <p>Hears your chord changes, even while you sing, and moves on in about half a second.</p></article>
+        <article class="card"><h3>[2] FINGER CHARTS</h3>
+          <p>Fret numbers in the dots, the starting fret, capo, open and muted strings.</p></article>
+        <article class="card"><h3>[3] SCROLLING TABS</h3>
+          <p>Notes slide in from the right. Play the one on the line.</p></article>
+        <article class="card"><h3>[4] TUNER</h3>
+          <p>Lights that grow toward flat or sharp and meet in the middle when you're in tune.</p></article>
+        <article class="card"><h3>[5] LEARN</h3>
+          <p>Chord progressions to play along with, arpeggio patterns, and other ways to play a chord.</p></article>
+        <article class="card"><h3>[6] R1 RING PEDAL</h3>
+          <p>Tap the ring for the next chord, swipe to jump a section. Hands stay on the guitar.</p></article>
+      </div>
+    </section>
+
+    <section id="screens" class="wrap">
+      <h2>ON THE G2<span class="cursor">_</span></h2>
+      <div class="shots">
+        <figure class="lens"><img src="assets/glasses-tab.png" width="576" height="288" loading="lazy"
+          alt="Tab view: six strings with fret numbers sliding right to left"><figcaption>TABS</figcaption></figure>
+        <figure class="lens"><img src="assets/glasses-learn.png" width="576" height="288" loading="lazy"
+          alt="Learn: a list of chord progressions"><figcaption>LEARN</figcaption></figure>
+        <figure class="lens"><img src="assets/glasses-capo.png" width="576" height="288" loading="lazy"
+          alt="A song with a capo on the second fret"><figcaption>CAPO</figcaption></figure>
+        <figure class="lens"><img src="assets/glasses-tuner.png" width="576" height="288" loading="lazy"
+          alt="The tuner showing the A string"><figcaption>TUNER</figcaption></figure>
+      </div>
+      <div class="phone">
+        <img src="assets/phone.png" width="300" height="400" loading="lazy"
+             alt="The phone page: paste your own chord sheets and tabs">
+        <div>
+          <h3>ON THE PHONE</h3>
+          <p>Paste your own chord sheets and tabs, turn listening on or off, and set
+            the tab timer. Sheets with a line like "Capo 2" get a capo on the chart.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="next" class="wrap">
+      <h2>NEXT<span class="cursor">_</span></h2>
+      <ul class="roadmap">
+        <li>say "show me chords for..." and it finds the song</li>
+        <li>switch amp tones on an open-source pedalboard from the ring</li>
+        <li>testing on real G2 glasses and an R1 ring</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>An independent app for Even Realities G2 and R1, not made by Even Realities. Made by Lester.</p>
+    <p class="dim">Font: VT323 by Peter Hull (SIL Open Font License).</p>
+  </footer>
+</body>
+</html>
