@@ -81,8 +81,11 @@ section { padding: 56px 0 24px; }
 .lens { margin: 0; }
 .lens img {
   display: block;
-  width: 100%;
+  /* 576 px screen + 8 px padding + 2 px border each side = exactly 1x native */
+  width: 596px;
+  max-width: 100%;
   height: auto;
+  margin: 0 auto;
   image-rendering: pixelated;
   background: #000;
   border: 2px solid var(--line);
@@ -126,7 +129,8 @@ section { padding: 56px 0 24px; }
 .steps b { display: block; color: var(--green); font-weight: normal; font-size: 32px; margin-bottom: 8px; }
 
 /* phone tabs */
-.phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(402px, 100%), 402px)); justify-content: center; gap: 32px 40px; }
+.phones img { width: 402px; max-width: 100%; margin: 0 auto; }  /* 398 px shot + 2 px border: 1x native */
 .phones figure { margin: 0; }
 .phones figcaption { text-align: center; color: var(--dim); margin-top: 10px; letter-spacing: 1px; }
 
@@ -135,8 +139,12 @@ section { padding: 56px 0 24px; }
 .card { border: 2px solid var(--green); border-radius: 12px; padding: 20px 24px; }
 .card p { margin: 14px 0 0; }
 
-/* screens */
-.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+/* screens: glasses shots never shrink below their native 576 px on desktop */
+.shots { display: grid; grid-template-columns: repeat(2, 596px); justify-content: center; gap: 36px 28px;
+         width: 1220px; margin-left: calc(50% - 610px); }
+@media (max-width: 1279px) {
+  .shots { grid-template-columns: 1fr; width: auto; margin-left: 0; }
+}
 
 /* roadmap */
 .roadmap { list-style: none; padding: 0; margin: 0; font-size: 30px; }
@@ -150,13 +158,13 @@ footer p { margin: 0 0 6px; }
 @media (max-width: 860px) {
   body { font-size: 22px; }
   .hero { grid-template-columns: 1fr; }
-  .grid, .shots { grid-template-columns: 1fr 1fr; }
+  .grid { grid-template-columns: 1fr 1fr; }
   .steps { grid-template-columns: 1fr; }
-  .phones { grid-template-columns: 1fr 1fr; }
+  .phones { grid-template-columns: 1fr; }
   .nav nav a { margin-left: 18px; font-size: 24px; }
 }
 @media (max-width: 560px) {
-  .grid, .shots { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
   .nav { flex-direction: column; align-items: flex-start; gap: 8px; }
   .nav nav a { margin: 0 18px 0 0; }
   h2 { font-size: 40px; }
@@ -165,4 +173,9 @@ footer p { margin: 0 0 6px; }
 
 @media (prefers-reduced-motion: reduce) {
   .cursor { animation: none; }
+}
+
+/* a low-density screen narrower than the native shot: smooth instead of dropping pixels */
+@media (max-width: 619px) and (max-resolution: 1.5dppx) {
+  .lens img { image-rendering: auto; }
 }
